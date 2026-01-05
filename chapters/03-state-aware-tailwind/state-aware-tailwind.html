@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 · State-aware Tailwind — Atomic UI</title>
+
+  <!-- WebDevTnT shared shell -->
+  <link rel="stylesheet" href="/styles/reset.css" />
+  <link rel="stylesheet" href="/styles/brand.css" />
+  <link rel="stylesheet" href="/styles/layout.css" />
+
+  <!-- Tailwind entry -->
+  <script type="module" src="/src/main.js"></script>
+
+  <!-- WebDevTnT UI -->
+  <script defer src="/scripts/ui.js"></script>
+</head>
+
+<body>
+  <!--
+    Chapter: 03 — State-aware Tailwind
+    Fixed layout:
+    - Row 1 (lg): Controls | Actions (spans 2 cols)
+    - Row 2 (lg): Group Hover | Peer + Focus | (empty)
+    Functional fixes:
+    - peer-focus works (helper text is sibling of input.peer)
+    - group-hover is visibly obvious (badge color/border/text + slight lift)
+  -->
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+
+      <nav class="brand-nav">
+        <a href="/chapters/00-tailwind-intro/tailwind-intro.html">00 Intro</a>
+        <a href="/chapters/01-tailwind-layout/tailwind-layout.html">01 Layout</a>
+        <a href="/chapters/02-responsive-tailwind/responsive-tailwind.html">02 Responsive</a>
+        <a class="active" href="/chapters/03-state-aware-tailwind/state-aware-tailwind.html">03 State</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+      <header class="demo-header">
+        <p class="demo-kicker">Atomic UI · Tailwind</p>
+        <h1>03 · State-aware</h1>
+        <p class="demo-tagline">
+          UI isn’t static. Make hover, focus, active, and disabled states
+          <strong>intentional and readable</strong>.
+        </p>
+      </header>
+
+      <section class="demo-panel active">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>State is a contract</h2>
+            <p class="sassy-intro">
+              Hover is “nice”. Focus is “required”. Disabled is “truth”.
+              Tab through this UI and toggle states.
+            </p>
+
+            <section class="mx-auto max-w-5xl rounded-2xl border border-white/10 bg-white/20 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.25)]">
+
+              <!-- State Console (full-width) -->
+              <section class="rounded-2xl border border-white/10 bg-slate-950/35 p-5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">State console</p>
+                <p class="mt-2 text-sm text-slate-200">
+                  Toggle state, then observe hover / focus-visible / disabled / pressed in the actions.
+                </p>
+
+                <div class="mt-4 grid gap-4 lg:grid-cols-3 lg:items-stretch">
+                  <!-- Controls (left) -->
+                  <aside class="rounded-2xl border border-white/10 bg-slate-950/40 p-5 lg:col-span-1">
+                    <p class="text-sm font-extrabold text-white">Controls</p>
+                    <p class="mt-2 text-sm leading-6 text-slate-200">
+                      These switches flip real attributes (<code class="font-mono text-xs">disabled</code>,
+                      <code class="font-mono text-xs">aria-pressed</code>) so you can see state styling actually work.
+                    </p>
+
+                    <div class="mt-4 grid gap-3">
+                      <button id="toggleDisabled" class="rounded-xl border border-white/15 bg-slate-950/55 px-4 py-2 text-sm font-bold text-white
+                 hover:bg-slate-950/70
+                 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300" type="button">
+                        Toggle “disabled” button
+                      </button>
+
+                      <button id="togglePressed" class="rounded-xl border border-white/15 bg-slate-950/55 px-4 py-2 text-sm font-bold text-white
+                 hover:bg-slate-950/70
+                 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300" type="button">
+                        Toggle “pressed” state
+                      </button>
+                    </div>
+                  </aside>
+
+                  <!-- Actions (right, spans 2) -->
+                  <div class="rounded-2xl border border-white/10 bg-slate-950/40 p-5 lg:col-span-2">
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                      <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">Actions</p>
+                        <p class="mt-2 text-sm text-slate-200">
+                          These buttons demonstrate hover, active, focus-visible, disabled, and pressed.
+                        </p>
+                      </div>
+
+                      <div class="flex flex-wrap gap-2 sm:self-start">
+                        <button id="primaryAction" class="rounded-xl bg-orange-500 px-4 py-2 text-sm font-extrabold text-slate-900
+                   hover:bg-orange-400 active:scale-[0.99]
+                   focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300
+                   disabled:cursor-not-allowed disabled:opacity-50" type="button">
+                          Primary
+                        </button>
+
+                        <button id="pressedAction" aria-pressed="false" class="rounded-xl border border-white/15 bg-slate-950/55 px-4 py-2 text-sm font-extrabold text-white
+                   hover:bg-slate-950/70 active:scale-[0.99]
+                   focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200
+                   aria-pressed:bg-white/10 aria-pressed:border-white/30" type="button">
+                          Pressable
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="mt-4 rounded-xl border border-white/10 bg-slate-950/60 p-4 text-sm text-slate-200">
+                      <strong class="text-white">Try this:</strong>
+                      Remove one state modifier (like <code class="font-mono text-xs">focus-visible:ring-4</code>)
+                      and explain what UX got worse.
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+
+              <!-- Row 2: Patterns (2-up, no dead column) -->
+              <div class="mt-4 grid gap-4 lg:grid-cols-2">
+                <!-- Group Hover -->
+                <article class="group rounded-2xl border border-white/10 bg-slate-950/35 p-5 text-slate-100 transition hover:bg-slate-950/50">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">group hover</p>
+                  <h3 class="mt-2 text-lg font-extrabold text-white">Hover changes children</h3>
+                  <p class="mt-2 text-sm leading-6 text-slate-200">
+                    The badge below brightens when the card is hovered. That’s <code class="font-mono text-xs">group-hover:</code>.
+                  </p>
+
+                  <div class="mt-4 flex flex-wrap items-center gap-2">
+                    <span class="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold text-slate-200 transition
+                 group-hover:bg-orange-500/20 group-hover:border-orange-300/40 group-hover:text-white
+                 group-hover:-translate-y-0.5">
+                      group-hover:…
+                    </span>
+                    <span class="text-xs text-slate-300">(No JS. Just markup.)</span>
+                  </div>
+                </article>
+
+                <!-- Peer + Focus -->
+                <article class="rounded-2xl border border-white/10 bg-slate-950/35 p-5 text-slate-100">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-300">peer + focus</p>
+                  <h3 class="mt-2 text-lg font-extrabold text-white">Focus styles a sibling</h3>
+                  <p class="mt-2 text-sm leading-6 text-slate-200">
+                    Click into the input. The helper text reacts using <code class="font-mono text-xs">peer-focus:</code>.
+                  </p>
+
+                  <div class="mt-4">
+                    <label for="search" class="sr-only">Search</label>
+
+                    <input id="search" class="peer w-full rounded-xl border border-white/15 bg-slate-950/55 px-4 py-2 text-sm text-white
+                 placeholder:text-slate-400
+                 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300" type="text" placeholder="Focus me…" />
+
+                    <p class="mt-2 text-sm text-slate-300 transition peer-focus:text-white">
+                      Helper text reacts to focus.
+                    </p>
+                  </div>
+                </article>
+              </div>
+
+              <!-- Full-width prompt (moved out of Controls) -->
+              <div class="mt-4 rounded-xl border border-white/10 bg-slate-950/65 p-4 text-sm text-slate-200">
+                <p class="mb-1 font-semibold text-white">Try this</p>
+                <ul class="grid gap-2">
+                  <li>Tab into the buttons. Is focus obvious?</li>
+                  <li>Hover the cards. Is it subtle, not noisy?</li>
+                  <li>Disable the primary action. Does it read “unavailable”?</li>
+                </ul>
+              </div>
+
+            </section>
+
+
+            <div class="mt-4 rounded-2xl border border-white/20 bg-white/10 p-4 text-sm text-white">
+              <strong>Mission:</strong>
+              Make focus even clearer without changing global colors. Use modifiers, not custom CSS.
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>State patterns</h3>
+            <pre><code>hover:...
+active:scale-[0.99]
+focus-visible:ring-4
+
+disabled:opacity-50
+disabled:cursor-not-allowed
+
+group-hover:...
+peer-focus:...
+
+aria-pressed:...</code></pre>
+
+            <div class="mt-4 rounded-xl border border-white/10 bg-slate-950/90 p-4 text-sm text-slate-200">
+              <p class="mb-1 font-semibold">Rule of the chapter</p>
+              <p>
+                Focus is accessibility. If focus is weak, the UI is wrong — even if it “looks fine.”
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">Chapter 03 · State-aware Tailwind</span>
+  </footer>
+
+  <script type="module">
+    const primary = document.getElementById('primaryAction');
+    const pressed = document.getElementById('pressedAction');
+    const toggleDisabled = document.getElementById('toggleDisabled');
+    const togglePressed = document.getElementById('togglePressed');
+
+    toggleDisabled?.addEventListener('click', () => {
+      primary.disabled = !primary.disabled;
+    });
+
+    togglePressed?.addEventListener('click', () => {
+      const isPressed = pressed.getAttribute('aria-pressed') === 'true';
+      pressed.setAttribute('aria-pressed', String(!isPressed));
+    });
+  </script>
+</body>
+
+</html>

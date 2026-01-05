@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atomic UI Playground · Tailwind + Vite</title>
+
+  <!-- WebDevTnT shared shell -->
+  <link rel="stylesheet" href="./styles/reset.css" />
+  <link rel="stylesheet" href="./styles/brand.css" />
+  <link rel="stylesheet" href="./styles/layout.css" />
+
+  <!-- Tailwind bundle entry -->
+  <script type="module" src="/src/main.js"></script>
+
+  <!-- WebDevTnT shared tabs -->
+  <script defer src="./scripts/ui.js"></script>
+</head>
+
+<body>
+  <!-- Lesson Mapping:
+      - Atomic UI + Tailwind: composition over authored CSS
+      - Focus: structure, spacing, hierarchy, responsive + state modifiers
+      - Students edit markup; Tailwind is the vocabulary, not the quiz
+    -->
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav>
+        <a class="active">Demo</a>
+        <a>Lesson</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass demo-card">
+      <header class="demo-header">
+        <p class="demo-kicker">Atomic UI Playground</p>
+        <h1>Tailwind + Vite</h1>
+        <p class="demo-tagline">
+          Read intent in markup. Change structure, spacing, hierarchy, and responsive/state behavior — without writing custom CSS.
+        </p>
+      </header>
+
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="spacing">Spacing</button>
+        <button class="demo-tab" data-panel="hierarchy">Hierarchy</button>
+        <button class="demo-tab" data-panel="state-responsive">State + Responsive</button>
+        <button class="demo-tab" data-panel="missions">Student Missions</button>
+      </div>
+
+      <!-- =========================
+             PANEL 01 — SPACING
+             ========================= -->
+      <section class="demo-panel active" id="spacing" aria-label="Atomic spacing composition">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>Spacing is a decision</h2>
+            <p class="sassy-intro">
+              Your job: make the layout breathe. Don’t redesign the universe — just adjust the spacing tokens and watch the hierarchy change.
+            </p>
+
+            <!-- Atomic UI block (edit these classes) -->
+            <section class="mx-auto max-w-xl rounded-2xl border border-slate-200/60 bg-white/90 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.18)]">
+              <div class="flex items-start gap-4">
+                <div class="grid h-12 w-12 place-items-center rounded-xl bg-slate-900 text-white font-semibold" aria-hidden="true">
+                  PS
+                </div>
+
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                    Profile card
+                  </p>
+                  <h3 class="mt-1 text-lg font-extrabold text-slate-900">
+                    Professor Solo
+                  </h3>
+                  <p class="mt-2 text-sm leading-6 text-slate-700">
+                    Atomic UI is about reasoning: structure, spacing, hierarchy, and responsiveness. Not memorizing class names.
+                  </p>
+
+                  <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">gap-4</span>
+                    <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">p-6</span>
+                    <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">mt-4</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <button class="inline-flex items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-orange-300">
+                  Primary action
+                </button>
+
+                <button class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-900 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-orange-200">
+                  Secondary
+                </button>
+              </div>
+            </section>
+
+            <div class="mt-4 rounded-2xl border border-white/30 bg-white/20 p-4 text-sm text-slate-900">
+              <strong>Try:</strong>
+              change <code>p-6</code> → <code>p-4</code>, <code>gap-4</code> → <code>gap-6</code>, and the <code>mt-6</code> cluster spacing.
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Markup to reason about</h3>
+            <pre><code>&lt;section class="... p-6 ..."&gt;
+  &lt;div class="flex ... gap-4"&gt; ... &lt;/div&gt;
+
+  &lt;div class="mt-6 flex ... gap-3"&gt;
+    &lt;button class="... px-4 py-2 ..."&gt;Primary&lt;/button&gt;
+    &lt;button class="... px-4 py-2 ..."&gt;Secondary&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+            <p class="mt-3 text-slate-300">
+              Spacing is mostly: <code>p-*</code>, <code>gap-*</code>, <code>mt-*</code>, <code>py-*</code>, <code>px-*</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             PANEL 02 — HIERARCHY
+             ========================= -->
+      <section class="demo-panel" id="hierarchy" aria-label="Hierarchy composition">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>Hierarchy is typography + grouping</h2>
+            <p class="sassy-intro">
+              If everything screams, nothing is heard. Rebalance type size, weight, and grouping.
+            </p>
+
+            <section class="mx-auto max-w-xl rounded-2xl border border-slate-200/60 bg-white/90 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.18)]">
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                Weekly update
+              </p>
+
+              <h3 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">
+                Build tooling: past → present → AI-powered future
+              </h3>
+
+              <p class="mt-3 text-sm leading-6 text-slate-700">
+                This block is intentionally “information-dense.” Your job is to make it readable without adding custom CSS.
+              </p>
+
+              <ul class="mt-5 grid gap-3">
+                <li class="rounded-xl border border-slate-200 bg-white px-4 py-3">
+                  <p class="text-sm font-bold text-slate-900">What changed</p>
+                  <p class="mt-1 text-sm text-slate-700">Bundlers got faster. DX got smoother. Defaults got smarter.</p>
+                </li>
+                <li class="rounded-xl border border-slate-200 bg-white px-4 py-3">
+                  <p class="text-sm font-bold text-slate-900">What matters</p>
+                  <p class="mt-1 text-sm text-slate-700">Predictable builds, quick feedback loops, clean output.</p>
+                </li>
+                <li class="rounded-xl border border-slate-200 bg-white px-4 py-3">
+                  <p class="text-sm font-bold text-slate-900">What’s next</p>
+                  <p class="mt-1 text-sm text-slate-700">AI-assisted refactors, smarter linting, and intent-driven UI composition.</p>
+                </li>
+              </ul>
+            </section>
+
+            <div class="mt-4 rounded-2xl border border-white/30 bg-white/20 p-4 text-sm text-slate-900">
+              <strong>Try:</strong>
+              make the heading less dominant, increase list readability, or tighten the list density. Use only classes.
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Knobs for hierarchy</h3>
+            <pre><code>text-xs / text-sm / text-lg / text-2xl
+font-semibold / font-bold / font-extrabold
+tracking-wider / tracking-tight
+leading-6
+mt-* and gap-* to group sections</code></pre>
+            <p class="mt-3 text-slate-300">
+              “Hierarchy” usually means: prominence + grouping + scanability.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             PANEL 03 — STATE + RESPONSIVE
+             ========================= -->
+      <section class="demo-panel" id="state-responsive" aria-label="State and responsive modifiers">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>State + responsive modifiers</h2>
+            <p class="sassy-intro">
+              Same markup. Different behavior. Use <code>hover:</code>, <code>focus-visible:</code>, and breakpoints like <code>sm:</code>, <code>md:</code>.
+            </p>
+
+            <section class="mx-auto max-w-xl rounded-2xl border border-slate-200/60 bg-white/90 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.18)]">
+              <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Responsive header</p>
+                  <h3 class="mt-1 text-lg font-extrabold text-slate-900">Resize me</h3>
+                  <p class="mt-2 text-sm leading-6 text-slate-700">
+                    On small screens: stacked. On <code>md</code>: row layout. No extra CSS file needed.
+                  </p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <button class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white
+                             hover:bg-slate-800 active:scale-[0.99]
+                             focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-300">
+                    Hover / Focus me
+                  </button>
+
+                  <a href="#" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-900
+                             hover:bg-slate-50
+                             focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-orange-200">
+                    Link button
+                  </a>
+                </div>
+              </div>
+
+              <div class="mt-6 grid gap-3 sm:grid-cols-2">
+                <div class="rounded-xl border border-slate-200 bg-white px-4 py-3">
+                  <p class="text-sm font-bold text-slate-900">sm:grid-cols-2</p>
+                  <p class="mt-1 text-sm text-slate-700">One column → two columns at <code>sm</code>.</p>
+                </div>
+                <div class="rounded-xl border border-slate-200 bg-white px-4 py-3">
+                  <p class="text-sm font-bold text-slate-900">md:flex-row</p>
+                  <p class="mt-1 text-sm text-slate-700">Column → row at <code>md</code>.</p>
+                </div>
+              </div>
+            </section>
+
+            <div class="mt-4 rounded-2xl border border-white/30 bg-white/20 p-4 text-sm text-slate-900">
+              <strong>Try:</strong>
+              add <code>hover:</code> styles to cards, and change the breakpoint where the layout flips (<code>md</code> → <code>lg</code>).
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Modifier patterns</h3>
+            <pre><code>hover:bg-slate-50
+active:scale-[0.99]
+focus-visible:ring-4
+
+sm:grid-cols-2
+md:flex-row md:items-center md:justify-between</code></pre>
+            <p class="mt-3 text-slate-300">
+              Modifiers read like rules: “at md do X”, “on hover do Y”.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+             PANEL 04 — MISSIONS
+             ========================= -->
+      <section class="demo-panel" id="missions" aria-label="Student missions">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>Student Missions</h2>
+            <p class="sassy-intro">
+              No memorization. Just markup reasoning. Edit <code>index.html</code> and refresh.
+            </p>
+
+            <div class="mx-auto max-w-xl space-y-3">
+              <div class="rounded-2xl border border-slate-200/60 bg-white/90 p-5">
+                <p class="text-sm font-extrabold text-slate-900">Mission 1 — Spacing pass</p>
+                <p class="mt-1 text-sm text-slate-700">
+                  Make the “Profile card” feel calmer by changing only spacing classes (<code>p</code>, <code>gap</code>, <code>mt</code>, <code>px/py</code>).
+                </p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200/60 bg-white/90 p-5">
+                <p class="text-sm font-extrabold text-slate-900">Mission 2 — Hierarchy refactor</p>
+                <p class="mt-1 text-sm text-slate-700">
+                  Reduce heading dominance, increase scanability of the list, and keep it information-dense.
+                </p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200/60 bg-white/90 p-5">
+                <p class="text-sm font-extrabold text-slate-900">Mission 3 — Responsive flip</p>
+                <p class="mt-1 text-sm text-slate-700">
+                  Change when the responsive header flips from stacked to row layout. Try <code>sm</code>, <code>md</code>, then <code>lg</code>.
+                </p>
+              </div>
+
+              <div class="rounded-2xl border border-slate-200/60 bg-white/90 p-5">
+                <p class="text-sm font-extrabold text-slate-900">Mission 4 — State polish</p>
+                <p class="mt-1 text-sm text-slate-700">
+                  Improve focus visibility and hover feedback without changing colors globally. Use <code>focus-visible:</code> and <code>hover:</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Rules of engagement</h3>
+            <pre><code>- Edit markup.
+- Prefer small, deliberate changes.
+- Keep intent readable:
+  structure → spacing → hierarchy → responsive/state</code></pre>
+            <p class="mt-3 text-slate-300">
+              If you can explain why you changed a class, you’re doing it right.
+            </p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">© 2026 Josh Solomon</span>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 · Responsive Tailwind — Atomic UI</title>
+
+  <!-- WebDevTnT shared shell -->
+  <link rel="stylesheet" href="/styles/reset.css" />
+  <link rel="stylesheet" href="/styles/brand.css" />
+  <link rel="stylesheet" href="/styles/layout.css" />
+
+  <!-- Tailwind entry -->
+  <script type="module" src="/src/main.js"></script>
+
+  <!-- WebDevTnT UI -->
+  <script defer src="/scripts/ui.js"></script>
+</head>
+
+<body>
+  <!--
+      Chapter: 02 — Responsive Tailwind
+      Focus:
+      - Breakpoint-driven layout changes (sm/md/lg)
+      - Responsive typography and spacing
+      - "One markup, many layouts" mental model
+    -->
+
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+
+      <!-- Chapter Nav lives here -->
+      <nav class="brand-nav">
+        <a href="/chapters/00-tailwind-intro/tailwind-intro.html">00 Intro</a>
+        <a href="/chapters/01-tailwind-layout/tailwind-layout.html">01 Layout</a>
+        <a class="active" href="/chapters/02-responsive-tailwind/responsive-tailwind.html">02 Responsive</a>
+        <a href="/chapters/03-state-aware-tailwind/state-aware-tailwind.html">03 State</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+      <header class="demo-header">
+        <p class="demo-kicker">Atomic UI · Tailwind</p>
+        <h1>02 · Responsive</h1>
+        <p class="demo-tagline">
+          Responsive design is not “mobile vs desktop.”
+          It’s <strong>constraints changing over time</strong> — and your UI adapting without rewriting everything.
+        </p>
+      </header>
+
+      <section class="demo-panel active">
+        <div class="demo-layout">
+          <!-- =====================
+                 PREVIEW
+                 ===================== -->
+          <div class="demo-preview">
+            <h2>One markup, many layouts</h2>
+            <p class="sassy-intro">
+              Resize the viewport. Watch layout, spacing, and type shift.
+              Then move the breakpoint. Make a deliberate argument for your choice.
+            </p>
+
+            <!-- Responsive Playground Surface -->
+            <!-- Rules in play (legend) -->
+            <div class="mt-6 rounded-xl border border-white/10 bg-slate-950/40 p-4">
+              <p class="text-sm font-bold text-white">Rules in play</p>
+
+              <div class="mt-2 flex flex-wrap gap-2 text-sm text-slate-200">
+                <span class="rounded-full border border-white/10 bg-slate-950/50 px-3 py-1">
+                  Grid: <code class="font-mono text-xs">sm:grid-cols-2</code>
+                </span>
+
+                <span class="rounded-full border border-white/10 bg-slate-950/50 px-3 py-1">
+                  Grid: <code class="font-mono text-xs">lg:grid-cols-3</code>
+                </span>
+
+                <span class="rounded-full border border-white/10 bg-slate-950/50 px-3 py-1">
+                  Padding: <code class="font-mono text-xs">p-5 sm:p-6 lg:p-8</code>
+                </span>
+              </div>
+
+              <p class="mt-2 text-sm leading-6 text-slate-200">
+                Resize the viewport and watch layout and spacing change without touching the HTML.
+              </p>
+            </div>
+
+            <!-- Content grid: 1 → 2 → 3 columns -->
+            <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <article class="rounded-xl bg-slate-950/55 p-4 text-slate-100">
+                <p class="text-sm font-extrabold">Card A</p>
+                <p class="mt-3 text-sm leading-6 text-slate-200">
+                  Two columns at small screens and up.
+                </p>
+              </article>
+
+              <article class="rounded-xl bg-slate-950/55 p-4 text-slate-100">
+                <p class="text-sm font-extrabold">Card B</p>
+                <p class="mt-3 text-sm leading-6 text-slate-200">
+                  Three columns once there’s real space.
+                </p>
+              </article>
+
+              <article class="rounded-xl bg-slate-950/55 p-4 text-slate-100">
+                <p class="text-sm font-extrabold">Card C</p>
+                <p class="mt-3 text-sm leading-6 text-slate-200">
+                  Spacing is responsive too.
+                </p>
+              </article>
+            </div>
+
+
+            <div class="mt-4 rounded-2xl border border-white/20 bg-white/10 p-4 text-sm text-white">
+              <strong>Try this:</strong>
+              Change one breakpoint:
+              <code>md:flex-row</code> → <code>lg:flex-row</code> or
+              <code>sm:grid-cols-2</code> → <code>md:grid-cols-2</code>.
+              Then justify it.
+            </div>
+          </div>
+
+          <!-- =====================
+                 CODE READING
+                 ===================== -->
+          <div class="demo-code">
+            <h3>Responsive patterns</h3>
+            <pre class="code-block"><code>
+/* Component-level spacing & type
+   These apply to the element itself.
+   Nothing moves — the component just breathes. */
+
+p-5 sm:p-6 lg:p-8
+text-xl sm:text-2xl lg:text-3xl
+
+
+/* Flex container behavior
+   Applied to a container.
+   At md, children switch from stacked → horizontal
+   and are aligned/distributed. */
+
+md:flex-row md:items-end md:justify-between
+
+
+/* Grid container behavior
+   These live on the grid parent.
+   Columns increase as real space appears. */
+
+grid gap-4
+sm:grid-cols-2
+lg:grid-cols-3
+
+
+/* Grid item behavior
+   Applied to a child *inside* the grid.
+   At md, this item spans two columns. */
+   
+md:col-span-2
+
+
+/* Rule of thumb:
+   Breakpoints don’t belong to the page.
+   They belong to the element the class is on. */
+</code></pre>
+
+
+            <p class="mt-3 text-slate-300">
+              Breakpoints are applied modifiers. Read them like: “at lg, change to …”
+            </p>
+
+            <div class="mt-4 rounded-xl border border-white/10 bg-slate-950/90 p-4 text-sm text-slate-200">
+              <p class="font-semibold mb-1">Rule of the chapter</p>
+              <p>
+                Don’t chase “perfect at every pixel.” Pick breakpoints that match content needs, then defend them.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">Chapter 02 · Responsive Tailwind</span>
+  </footer>
+</body>
+
+</html>

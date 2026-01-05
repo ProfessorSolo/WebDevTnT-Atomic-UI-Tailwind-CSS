@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Optional: a tiny helper for code blocks to match the vibe */
+.code-block {
+  @apply rounded-2xl border border-white/10 bg-slate-950/95 p-6 text-slate-200 shadow-xl;
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 · Tailwind Layout — Atomic UI</title>
+
+  <!-- WebDevTnT shared shell -->
+  <link rel="stylesheet" href="/styles/reset.css" />
+  <link rel="stylesheet" href="/styles/brand.css" />
+  <link rel="stylesheet" href="/styles/layout.css" />
+
+  <!-- Tailwind entry -->
+  <script type="module" src="/src/main.js"></script>
+
+  <!-- WebDevTnT UI -->
+  <script defer src="/scripts/ui.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="brand-bar">
+      <div class="title">Professor Solo · WebDevTnT</div>
+      <nav class="mt-4 flex flex-wrap gap-2">
+        <a href="/chapters/00-tailwind-intro/tailwind-intro.html">00 Intro</a>
+        <a href="/chapters/01-tailwind-layout/tailwind-layout.html">01 Layout</a>
+        <a href="/chapters/02-responsive-tailwind/responsive-tailwind.html">02 Responsive</a>
+        <a href="/chapters/03-state-aware-tailwind/state-aware-tailwind.html">03 State</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    <article class="glass glass--dark demo-card">
+      <header class="demo-header">
+        <p class="demo-kicker">Atomic UI · Tailwind</p>
+        <h1>01 · Layout</h1>
+        <p class="demo-tagline">
+          Layout is about <strong>grouping, flow, and constraint</strong>.
+        </p>
+      </header>
+
+      <section class="demo-panel active">
+        <div class="demo-layout">
+          <div class="demo-preview">
+            <h2>Compose the layout</h2>
+            <p class="sassy-intro">
+              Change layout classes only. No new styles.
+            </p>
+
+            <section class="mx-auto max-w-5xl rounded-2xl border border-white/10 bg-white/20 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.25)]">
+              <header class="flex flex-col gap-2">
+                <h3 class="text-xl font-extrabold text-white">
+                  Dashboard Overview
+                </h3>
+                <p class="text-sm text-slate-200">
+                  Flex and grid determine grouping and density.
+                </p>
+              </header>
+
+              <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="rounded-xl bg-slate-900/80 p-4 text-slate-200">
+                  <p class="font-bold">Panel A</p>
+                  <p class="mt-1 text-sm">Grouped content</p>
+                </div>
+                <div class="rounded-xl bg-slate-900/80 p-4 text-slate-200">
+                  <p class="font-bold">Panel B</p>
+                  <p class="mt-1 text-sm">Equal height cards</p>
+                </div>
+                <div class="rounded-xl bg-slate-900/80 p-4 text-slate-200">
+                  <p class="font-bold">Panel C</p>
+                  <p class="mt-1 text-sm">Responsive grid</p>
+                </div>
+              </div>
+
+              <footer class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-slate-300">
+                  max-w-5xl · grid · gap-4
+                </span>
+
+                <button class="rounded-xl bg-orange-500 px-4 py-2 text-sm font-bold text-slate-900
+                           hover:bg-orange-400 focus:outline-none focus:ring-4 focus:ring-orange-300">
+                  Action
+                </button>
+              </footer>
+            </section>
+
+            <div class="mt-4 rounded-2xl border border-white/30 bg-white/20 p-4 text-sm text-white">
+              <strong>Try this:</strong>
+              Replace <code>grid</code> with <code>flex flex-wrap</code>.
+            </div>
+          </div>
+
+          <div class="demo-code">
+            <h3>Layout primitives</h3>
+            <pre><code>max-w-5xl
+grid gap-4
+sm:grid-cols-2
+lg:grid-cols-3
+flex justify-between</code></pre>
+
+            <div class="mt-4 rounded-xl border border-white/10 bg-slate-950/90 p-4 text-sm text-slate-200">
+              <p class="font-semibold mb-1">Rule of the chapter</p>
+              <p>
+                Fix grouping and constraints before touching color or type.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>Professor Solo · WebDevTnT</span>
+    <span class="muted">Chapter 01 · Tailwind Layout</span>
+  </footer>
+</body>
+
+</html>
